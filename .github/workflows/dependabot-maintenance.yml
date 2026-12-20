@@ -1,0 +1,34 @@
+name: Dependabot maintenance
+
+on:
+  workflow_run:
+    workflows: [Dependabot dist preparation]
+    types: [completed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+jobs:
+  maintain:
+    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-maintenance.yml@33084fc3c59995076e38d2aec5c86b546cb9248e
+    with:
+      implementation-repository: flcdrg/dependabot-action-maintenance
+      implementation-ref: 33084fc3c59995076e38d2aec5c86b546cb9248e
+      client-id: ${{ vars.DEPENDABOT_MAINTENANCE_APP_CLIENT_ID }}
+      preparation-workflow: dependabot-dist.yml
+      # Preserve the previous patch/minor policy and major-update allowlist.
+      allowed-major-dependencies: >-
+        actions/checkout,actions/upload-artifact,actions/download-artifact,
+        actions/setup-node,dependabot/fetch-metadata,Azure/login,
+        release-drafter/release-drafter,peter-evans/create-pull-request,
+        actions-tagger/actions-tagger,github/codeql-action
+    secrets:
+      app-private-key: ${{ secrets.DEPENDABOT_MAINTENANCE_APP_PRIVATE_KEY }}
+      dependabot-command-token: ${{ secrets.DEPENDABOT_MAINTENANCE_COMMAND_TOKEN }}
