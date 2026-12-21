@@ -1,6 +1,6 @@
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - unrs-resolver
+allowBuilds:
+  '@parcel/watcher': true
+  unrs-resolver: false
 overrides:
   brace-expansion@<1.1.13: '>=1.1.13'
   flatted@<3.4.0: '>=3.4.0'
