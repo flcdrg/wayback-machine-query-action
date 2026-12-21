@@ -12,23 +12,25 @@ on:
     paths-ignore:
       - '**.md'
   pull_request:
+    branches:
+      - main
     paths-ignore:
       - '**.md'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   check-dist:
+    name: Check dist/
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Set Node.js 24.x
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version: 24.x
-
-      - uses: pnpm/action-setup@v6.1.1
+      - uses: pnpm/setup@v3
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
