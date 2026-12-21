@@ -17,12 +17,7 @@ jobs:
         with:
           fetch-depth: 0 # full history for GitVersioning
 
-      - name: Set Node.js 24.x
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version: 24.x
-
-      - uses: pnpm/action-setup@v6.1.1
+      - uses: pnpm/setup@v3
 
       - run: |
           pnpm install --frozen-lockfile
@@ -35,7 +30,7 @@ jobs:
           echo "NBGV_SemVer2=$NBGV_SemVer2" >> $GITHUB_OUTPUT
 
       - run: |
-          pnpm run all
+          pnpm all
   test: # make sure the action works on a clean machine without building
     runs-on: ubuntu-latest
     steps:
