@@ -14,6 +14,6 @@ jobs:
       github.event.pull_request.user.login == 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.base.ref == github.event.repository.default_branch
-    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-dist.yml@33084fc3c59995076e38d2aec5c86b546cb9248e
+    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-dist.yml@f4eb56d351c2481d07525c56b44fbf772555d0fd
     with:
       node-version: '24'
