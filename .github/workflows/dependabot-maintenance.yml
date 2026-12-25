@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   maintain:
-    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-maintenance.yml@33084fc3c59995076e38d2aec5c86b546cb9248e
+    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-maintenance.yml@f4eb56d351c2481d07525c56b44fbf772555d0fd
     with:
       implementation-repository: flcdrg/dependabot-action-maintenance
       implementation-ref: 33084fc3c59995076e38d2aec5c86b546cb9248e
