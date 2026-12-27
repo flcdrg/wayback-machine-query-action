@@ -17,10 +17,10 @@ permissions:
 
 jobs:
   maintain:
-    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-maintenance.yml@f4eb56d351c2481d07525c56b44fbf772555d0fd
+    uses: flcdrg/dependabot-action-maintenance/.github/workflows/reusable-dependabot-maintenance.yml@bd9f863b4157f5efbb27c2ebbe9e0935f58fb062
     with:
       implementation-repository: flcdrg/dependabot-action-maintenance
-      implementation-ref: f4eb56d351c2481d07525c56b44fbf772555d0fd
+      implementation-ref: bd9f863b4157f5efbb27c2ebbe9e0935f58fb062
       client-id: ${{ vars.DEPENDABOT_MAINTENANCE_APP_CLIENT_ID }}
       preparation-workflow: dependabot-dist.yml
       # Preserve the previous patch/minor policy and major-update allowlist.
